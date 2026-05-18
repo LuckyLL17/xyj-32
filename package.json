@@ -1,0 +1,17 @@
+{
+  "name": "super-mario-clone",
+  "version": "1.0.0",
+  "description": "Super Mario 2D pixel style game clone",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["mario", "game", "phaser", "2d"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "phaser": "^3.70.0"
+  }
+}
