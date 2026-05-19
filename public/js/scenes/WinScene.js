@@ -128,26 +128,21 @@ class WinScene extends Phaser.Scene {
      * 进入下一关
      */
     nextLevel() {
-        // 增加关卡
-        window.GameState.currentLevel++;
-        
-        // 这里可以根据关卡数决定是否有下一关
-        // 目前只有1关，所以直接重新开始游戏
-        if (window.GameState.currentLevel > 1) {
-            // 显示祝贺信息
+        const gameManager = GameManager.getInstance();
+        gameManager.currentLevel++;
+
+        if (gameManager.currentLevel > 1) {
             this.add.text(GameConfig.width / 2, GameConfig.height / 2 + 150, '恭喜通关！即将重新开始...', {
                 fontSize: '20px',
                 fill: '#ffffff',
                 fontFamily: 'Arial'
             }).setOrigin(0.5);
-            
-            // 2秒后重新开始
+
             this.time.delayedCall(2000, () => {
-                window.GameState.currentLevel = 1;
-                this.scene.start('GameScene');
+                gameManager.resetGameState();
+                this.scene.start('ModeSelectScene');
             });
         } else {
-            // 启动下一关
             this.scene.start('GameScene');
         }
     }

@@ -193,22 +193,24 @@ class Enemy {
     
     /**
      * 被玩家踩踏
+     * @param {Player} player - 玩家实例
      */
-    stomp() {
-        // 子类需要覆盖此方法
+    stomp(player = null) {
+        this.die(player);
     }
-    
+
     /**
      * 死亡
+     * @param {Player} player - 击杀敌人的玩家实例
      */
-    die() {
+    die(player = null) {
         this.state = Constants.EnemyState.DEAD;
         this.sprite.setVelocityX(0);
-        
-        // 添加分数
-        window.GameState.score += this.getScore();
-        
-        // 销毁精灵（延迟一点，让动画播放
+
+        if (player && player.playerId) {
+            GameManager.getInstance().addScore(player.playerId, this.getScore());
+        }
+
         this.scene.time.delayedCall(500, () => {
             if (this.sprite && this.sprite.scene) {
                 this.sprite.destroy();

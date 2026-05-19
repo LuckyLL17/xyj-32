@@ -13,23 +13,14 @@ class BootScene extends Phaser.Scene {
      */
     init() {
         console.log('BootScene: 初始化...');
-        
-        // 强制重置所有游戏状态
-        window.GameState = {
-            score: 0,
-            coins: 0,
-            lives: 3,
-            currentLevel: 1,
-            playerSize: 'small',
-            isInvincible: false,
-            gameTime: 0
-        };
-        
-        // 停止所有其他场景
+
+        GameManager.getInstance().resetGameState();
+
         this.scene.stop('GameOverScene');
         this.scene.stop('WinScene');
         this.scene.stop('GameScene');
         this.scene.stop('PreloadScene');
+        this.scene.stop('ModeSelectScene');
     }
     
     /**
@@ -44,15 +35,10 @@ class BootScene extends Phaser.Scene {
      */
     create() {
         console.log('BootScene: 创建完成');
-        console.log('GameState.lives =', window.GameState.lives);
-        
-        // 配置输入设备
+
         this.input.keyboard.enabled = true;
-        
-        // 配置物理世界
         this.physics.world.setBounds(0, 0, GameConfig.game.worldWidth, GameConfig.game.worldHeight);
-        
-        // 启动预加载场景
+
         this.scene.start('PreloadScene');
     }
     

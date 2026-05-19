@@ -40,22 +40,17 @@ class Goomba extends Enemy {
     
     /**
      * 被玩家踩踏
+     * @param {Player} player - 玩家实例
      */
-    stomp() {
+    stomp(player = null) {
         if (this.state === Constants.EnemyState.DEAD) return;
-        
-        // 切换到被踩扁的精灵
+
         this.sprite.setTexture('goomba_flat');
-        
-        // 调整碰撞体
         this.sprite.body.setSize(14, 4, true);
         this.sprite.body.setOffset(1, 12);
-        
-        // 禁用物理
         this.sprite.body.enable = false;
-        
-        // 死亡
-        this.die();
+
+        this.die(player);
     }
     
     /**
@@ -92,17 +87,10 @@ class Goomba extends Enemy {
      */
     dieFromShell() {
         this.state = Constants.EnemyState.DEAD;
-        
-        // 禁用物理但让精灵向上飞出屏幕
         this.sprite.body.enable = false;
-        
-        // 添加分数
-        window.GameState.score += this.getScore() * 2; // 被龟壳撞死分数翻倍
-        
-        // 死亡动画：向上飞起然后下落出屏幕
         this.sprite.setVelocityY(-300);
         this.sprite.setFlipY(true);
-        
+
         this.scene.tweens.add({
             targets: this.sprite,
             y: GameConfig.height + 100,

@@ -22,8 +22,8 @@ class PreloadScene extends Phaser.Scene {
         
         console.log('PreloadScene: 精灵生成完成');
         
-        // 启动游戏场景
-        this.scene.start('GameScene');
+        // 启动模式选择场景
+        this.scene.start('ModeSelectScene');
     }
     
     /**

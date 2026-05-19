@@ -56,13 +56,13 @@ class Item {
      */
     collect(player) {
         if (this.isCollected) return;
-        
+
         this.isCollected = true;
-        
-        // 添加分数
-        window.GameState.score += this.score;
-        
-        // 播放收集动画
+
+        if (player && player.playerId) {
+            GameManager.getInstance().addScore(player.playerId, this.score);
+        }
+
         this.playCollectAnimation();
     }
     

@@ -125,21 +125,15 @@ class Tile {
      * @param {Player} player - 玩家实例
      */
     handleQuestionBlock(player) {
-        console.log('[DEBUG] handleQuestionBlock 被调用');
         this.isHit = true;
         
-        // 切换到已使用的纹理（使用砖块纹理代替
         this.sprite.setTexture('brick');
         
-        // 如果包含道具，释放道具
-        console.log('[DEBUG] containsItem:', this.containsItem, 'itemInstance:', this.itemInstance);
         if (this.containsItem && this.itemInstance) {
-            console.log('[DEBUG] 调用 itemInstance.activate()');
             this.itemInstance.activate();
         }
         
-        // 释放金币（每个问号块都有金币
-        this.spawnCoin();
+        this.spawnCoin(player);
     }
     
     /**
@@ -149,7 +143,7 @@ class Tile {
     handleBrickBlock(player) {
         // 如果是大马里奥，可以破坏砖块
         if (player.size === 'big') {
-            this.destroy();
+            this.destroy(player);
         } else {
             // 小马里奥只能顶起砖块
             this.hitAnimation();
@@ -158,8 +152,9 @@ class Tile {
     
     /**
      * 生成金币
+     * @param {Player} player - 撞击砖块的玩家
      */
-    spawnCoin() {
+    spawnCoin(player) {
         const coin = new Coin(
             this.scene,
             this.sprite.x,
@@ -167,20 +162,21 @@ class Tile {
             true
         );
         
-        coin.activate();
+        coin.activate(player);
     }
     
     /**
      * 销毁地形块
+     * @param {Player} player - 撞击砖块的玩家
      */
-    destroy() {
+    destroy(player) {
         this.isDestroyed = true;
         
-        // 添加分数
-        window.GameState.score += 50;
+        if (player) {
+            const gameManager = GameManager.getInstance();
+            gameManager.addScore(player.playerId, 50);
+        }
         
-        // 销毁动画：碎块效果
-        // 这里简化为直接消失
         this.scene.tweens.add({
             targets: this.sprite,
             alpha: 0,

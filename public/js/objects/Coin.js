@@ -57,8 +57,11 @@ class Coin extends Item {
      */
     collect(player) {
         if (this.isCollected) return;
-        
-        window.GameState.coins++;
+
+        if (player && player.playerId) {
+            GameManager.getInstance().addCoin(player.playerId);
+        }
+
         super.collect(player);
     }
     

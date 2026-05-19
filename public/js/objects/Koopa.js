@@ -81,48 +81,48 @@ class Koopa extends Enemy {
     
     /**
      * 被玩家踩踏
+     * @param {Player} player - 玩家实例
      */
-    stomp() {
+    stomp(player = null) {
         if (this.state === Constants.EnemyState.DEAD) return;
-        
+
         if (this.state === Constants.EnemyState.PATROL) {
-            // 正常状态 -> 龟壳
-            this.enterShell();
+            this.enterShell(player);
         } else if (this.state === Constants.EnemyState.SHELL) {
-            // 静止龟壳 -> 移动龟壳
-            this.kickShell();
+            this.kickShell(player);
         } else if (this.state === Constants.EnemyState.SHELL_MOVING) {
-            // 移动龟壳 -> 静止龟壳
             this.stopShell();
         }
     }
     
     /**
      * 进入龟壳状态
+     * @param {Player} player - 玩家实例
      */
-    enterShell() {
+    enterShell(player = null) {
         this.state = Constants.EnemyState.SHELL;
-        
-        // 切换到龟壳精灵
+
         this.sprite.setTexture('koopa_shell');
-        
-        // 调整碰撞体
         this.sprite.body.setSize(14, 14, true);
         this.sprite.body.setOffset(1, 2);
-        
-        // 添加分数
-        window.GameState.score += this.getScore();
+
+        if (player && player.playerId) {
+            GameManager.getInstance().addScore(player.playerId, this.getScore());
+        }
     }
-    
+
     /**
      * 踢龟壳（使其移动）
+     * @param {Player} player - 玩家实例
      */
-    kickShell() {
+    kickShell(player = null) {
         this.state = Constants.EnemyState.SHELL_MOVING;
-        
-        // 向玩家相反方向移动
-        // 这里简化为：向当前方向移动
-        // 实际应该根据玩家位置决定方向
+
+        if (player && player.sprite) {
+            this.direction = player.sprite.x < this.sprite.x
+                ? Constants.Direction.RIGHT
+                : Constants.Direction.LEFT;
+        }
     }
     
     /**

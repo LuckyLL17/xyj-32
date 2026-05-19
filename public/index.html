@@ -71,7 +71,8 @@
     
     <div class="controls-info">
         <h3>操作说明</h3>
-        <p><span>W</span> 跳跃 | <span>A</span> 向左 | <span>D</span> 向右 | <span>S</span> 蹲下</p>
+        <p><span style="background: #ff0000;">玩家1</span> <span>W</span> 跳跃 | <span>A</span> 向左 | <span>D</span> 向右 | <span>S</span> 蹲下</p>
+        <p><span style="background: #00aa00;">玩家2</span> <span>↑</span> 跳跃 | <span>←</span> 向左 | <span>→</span> 向右 | <span>↓</span> 蹲下</p>
     </div>
     
     <script>
@@ -80,6 +81,7 @@
         document.write('<script src="/node_modules/phaser/dist/phaser.min.js' + v + '"><\/script>');
         document.write('<script src="js/config/config.js' + v + '"><\/script>');
         document.write('<script src="js/utils/constants.js' + v + '"><\/script>');
+        document.write('<script src="js/utils/GameManager.js' + v + '"><\/script>');
         document.write('<script src="js/objects/Player.js' + v + '"><\/script>');
         document.write('<script src="js/objects/Enemy.js' + v + '"><\/script>');
         document.write('<script src="js/objects/Goomba.js' + v + '"><\/script>');
@@ -91,6 +93,7 @@
         document.write('<script src="js/levels/Level1.js' + v + '"><\/script>');
         document.write('<script src="js/scenes/BootScene.js' + v + '"><\/script>');
         document.write('<script src="js/scenes/PreloadScene.js' + v + '"><\/script>');
+        document.write('<script src="js/scenes/ModeSelectScene.js' + v + '"><\/script>');
         document.write('<script src="js/scenes/GameScene.js' + v + '"><\/script>');
         document.write('<script src="js/scenes/GameOverScene.js' + v + '"><\/script>');
         document.write('<script src="js/scenes/WinScene.js' + v + '"><\/script>');

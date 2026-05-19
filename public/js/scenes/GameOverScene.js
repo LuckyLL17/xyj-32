@@ -94,16 +94,7 @@ class GameOverScene extends Phaser.Scene {
      * 重新开始游戏
      */
     restartGame() {
-        // 重置游戏状态
-        window.GameState.score = 0;
-        window.GameState.coins = 0;
-        window.GameState.lives = 3;
-        window.GameState.currentLevel = 1;
-        window.GameState.playerSize = 'small';
-        window.GameState.isInvincible = false;
-        window.GameState.gameTime = 0;
-        
-        // 启动游戏场景
-        this.scene.start('GameScene');
+        GameManager.getInstance().resetGameState();
+        this.scene.start('ModeSelectScene');
     }
 }

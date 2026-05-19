@@ -4,6 +4,18 @@
  */
 
 const Constants = {
+    // 游戏模式
+    GameMode: {
+        SINGLE: 'single',
+        MULTI: 'multi'
+    },
+
+    // 玩家ID
+    PlayerId: {
+        ONE: 1,
+        TWO: 2
+    },
+
     // 游戏状态
     GameState: {
         BOOT: 'boot',
@@ -68,6 +80,40 @@ const Constants = {
         PLAYER: 'player'
     },
     
+    // 玩家控制键位
+    PlayerControls: {
+        PLAYER1: {
+            up: Phaser.Input.Keyboard.KeyCodes.W,
+            down: Phaser.Input.Keyboard.KeyCodes.S,
+            left: Phaser.Input.Keyboard.KeyCodes.A,
+            right: Phaser.Input.Keyboard.KeyCodes.D,
+            jump: Phaser.Input.Keyboard.KeyCodes.W
+        },
+        PLAYER2: {
+            up: Phaser.Input.Keyboard.KeyCodes.UP,
+            down: Phaser.Input.Keyboard.KeyCodes.DOWN,
+            left: Phaser.Input.Keyboard.KeyCodes.LEFT,
+            right: Phaser.Input.Keyboard.KeyCodes.RIGHT,
+            jump: Phaser.Input.Keyboard.KeyCodes.UP
+        }
+    },
+
+    // 玩家颜色
+    PlayerColors: {
+        PLAYER1: {
+            primary: 0xff0000,
+            secondary: 0x0000ff,
+            skin: 0xffdab9,
+            brown: 0x8b4513
+        },
+        PLAYER2: {
+            primary: 0x00ff00,
+            secondary: 0xff00ff,
+            skin: 0xffdab9,
+            brown: 0x8b4513
+        }
+    },
+
     // 颜色定义 (马里奥风格)
     Colors: {
         SKY_BLUE: 0x5c94fc,

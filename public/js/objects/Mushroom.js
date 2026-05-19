@@ -128,9 +128,6 @@ class Mushroom extends Item {
             player.grow();
         }
         
-        // 添加分数
-        window.GameState.score += this.score;
-        
         // 播放收集动画
         this.playCollectAnimation();
     }
